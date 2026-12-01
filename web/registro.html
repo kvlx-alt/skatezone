@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SkateZone - Tienda en línea de skateboarding en Colombia">
+    <title>Crear cuenta | SkateZone</title>
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Componente SaltarContenido (accesibilidad con teclado) -->
+    <a class="visually-hidden-focusable btn btn-sz m-2" href="#contenido">Saltar al contenido principal</a>
+
+    <!-- ========== Componente Encabezado ========== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-carbon" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand logo" href="index.html">SkateZone</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ayuda.html">Ayuda</a></li>
+                    </ul>
+                    <form class="d-flex my-2 my-lg-0 me-lg-3" role="search" action="catalogo.html">
+                        <label for="buscarGlobal" class="visually-hidden">Buscar productos</label>
+                        <input class="form-control me-2" type="search" id="buscarGlobal" name="buscar" placeholder="Buscar productos...">
+                        <button class="btn btn-sz" type="submit">Buscar</button>
+                    </form>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="iniciar-sesion.html">Iniciar sesión</a></li>
+                        <li class="nav-item"><a class="nav-link" href="mis-pedidos.html">Mi cuenta</a></li>
+                        <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito (<span id="contadorCarrito">0</span>)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== Contenido propio de la página (Plantilla B: formulario) ========== -->
+    <main id="contenido" class="container my-4 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <h1 class="h3 fw-bold text-center">Crear cuenta</h1>
+                <p class="text-center">Los campos con * son obligatorios.</p>
+
+                <!-- Componente ResumenErrores -->
+                <div id="resumenErrores" class="alerta-sz mb-3 d-none" role="alert" tabindex="-1"></div>
+                <div id="registroExitoso" class="alerta-exito mb-3 d-none" role="status">
+                    <strong>✓ ¡Tu cuenta fue creada!</strong> Ya puedes <a href="iniciar-sesion.html" class="text-reset fw-bold">iniciar sesión</a>.
+                </div>
+
+                <form id="formRegistro" novalidate>
+                    <fieldset class="mb-2">
+                        <legend class="h6 fw-bold">Datos personales</legend>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                    <label for="nombres" class="form-label">Nombres *</label>
+                    <input type="text" class="form-control" id="nombres" data-nombre="Nombres" placeholder="Ej: Laura" autocomplete="given-name" aria-describedby="nombresError">
+                    <div id="nombresError" class="mensaje-error d-none"></div>
+                </div>
+                            <div class="col-md-6">
+                    <label for="apellidos" class="form-label">Apellidos *</label>
+                    <input type="text" class="form-control" id="apellidos" data-nombre="Apellidos" placeholder="Ej: Gómez Ruiz" autocomplete="family-name" aria-describedby="apellidosError">
+                    <div id="apellidosError" class="mensaje-error d-none"></div>
+                </div>
+                        </div>
+                        <div class="mb-3">
+                    <label for="cedula" class="form-label">Número de cédula *</label>
+                    <input type="text" inputmode="numeric" class="form-control" id="cedula" data-nombre="Número de cédula" placeholder="Solo números, sin puntos" aria-describedby="cedulaError">
+                    <div id="cedulaError" class="mensaje-error d-none"></div>
+                </div>
+                    </fieldset>
+                    <fieldset class="mb-2">
+                        <legend class="h6 fw-bold">Datos de acceso</legend>
+                        <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico *</label>
+                    <input type="email" class="form-control" id="correo" data-nombre="Correo electrónico" placeholder="nombre@correo.com" autocomplete="email" aria-describedby="correoError">
+                    <div id="correoError" class="mensaje-error d-none"></div>
+                </div>
+                        <div class="mb-3">
+                            <label for="contrasena" class="form-label">Contraseña * <span class="fw-normal">(mínimo 8 caracteres)</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="contrasena" data-nombre="Contraseña" autocomplete="new-password" aria-describedby="contrasenaError">
+                                <button class="btn btn-sz-sec" type="button" id="btnMostrar" aria-pressed="false">Mostrar</button>
+                            </div>
+                            <div id="contrasenaError" class="mensaje-error d-none"></div>
+                        </div>
+                    </fieldset>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="aceptoDatos" data-nombre="Política de datos" aria-describedby="aceptoDatosError">
+                        <label class="form-check-label" for="aceptoDatos">Acepto la <a href="ayuda.html#datos" class="text-reset fw-bold">política de tratamiento de datos</a> (Ley 1581 de 2012) *</label>
+                        <div id="aceptoDatosError" class="mensaje-error d-none"></div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6"><a href="iniciar-sesion.html" class="btn btn-sz-sec w-100">Cancelar</a></div>
+                        <div class="col-6"><button type="submit" class="btn btn-sz w-100">Crear cuenta</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== Componente PiePagina ========== -->
+    <footer class="bg-carbon text-white py-4 mt-auto">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <p class="logo mb-1">SkateZone</p>
+                    <p class="small mb-0">Tienda de skateboarding en Colombia. Envíos a todo el país.</p>
+                </div>
+                <div class="col-6 col-md-4">
+                    <p class="fw-bold mb-1">Ayuda</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="ayuda.html">Preguntas frecuentes</a></li>
+                        <li><a href="ayuda.html#envios">Envíos y devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <p class="fw-bold mb-1">Legal</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="ayuda.html#datos">Política de datos (Ley 1581)</a></li>
+                        <li><a href="ayuda.html#pagos">Pagos seguros con MercadoPago</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Componente AvisoToast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="avisoCarrito" class="toast border-0" role="status" aria-live="polite">
+            <div class="toast-body bg-carbon text-white rounded">
+                <span class="text-naranja fw-bold">✓</span> <span id="textoAviso">Producto agregado.</span>
+                <a href="carrito.html" class="text-naranja fw-bold ms-2">Ver carrito</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/datos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

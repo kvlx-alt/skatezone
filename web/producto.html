@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SkateZone - Tienda en línea de skateboarding en Colombia">
+    <title>Detalle del producto | SkateZone</title>
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Componente SaltarContenido (accesibilidad con teclado) -->
+    <a class="visually-hidden-focusable btn btn-sz m-2" href="#contenido">Saltar al contenido principal</a>
+
+    <!-- ========== Componente Encabezado ========== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-carbon" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand logo" href="index.html">SkateZone</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ayuda.html">Ayuda</a></li>
+                    </ul>
+                    <form class="d-flex my-2 my-lg-0 me-lg-3" role="search" action="catalogo.html">
+                        <label for="buscarGlobal" class="visually-hidden">Buscar productos</label>
+                        <input class="form-control me-2" type="search" id="buscarGlobal" name="buscar" placeholder="Buscar productos...">
+                        <button class="btn btn-sz" type="submit">Buscar</button>
+                    </form>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="iniciar-sesion.html">Iniciar sesión</a></li>
+                        <li class="nav-item"><a class="nav-link" href="mis-pedidos.html">Mi cuenta</a></li>
+                        <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito (<span id="contadorCarrito">0</span>)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== Contenido propio de la página (Plantilla C: detalle de producto) ========== -->
+    <main id="contenido" class="container my-4 flex-grow-1">
+        <nav aria-label="Ruta de navegación">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" class="text-reset">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="catalogo.html" class="text-reset">Catálogo</a></li>
+                <li class="breadcrumb-item" id="migaCategoria">Tablas</li>
+                <li class="breadcrumb-item active fw-bold text-dark" aria-current="page" id="migaProducto">Producto</li>
+            </ol>
+        </nav>
+        <div id="detalleProducto" class="row g-4">
+            <div class="col-md-6">
+                <img id="imagenProducto" src="assets/img/tabla.svg" class="img-fluid borde-carbon rounded p-4 w-100 imagen-detalle" alt="">
+            </div>
+            <div class="col-md-6">
+                <h1 id="nombreProducto" class="h2 fw-bold">Producto</h1>
+                <p class="fs-3 fw-bold mb-1"><span id="precioProducto"></span> <span class="fs-6 fw-normal">IVA incluido</span></p>
+                <p id="disponible"></p>
+                <p>Medida: <strong id="medidaProducto"></strong></p>
+
+                <!-- Componente SelectorMedida (solo para tablas) -->
+                <fieldset id="selectorMedida" class="mb-3">
+                    <legend class="form-label fs-6">Elige la medida *</legend>
+                    <input type="radio" class="btn-check" name="medida" id="m775" autocomplete="off">
+                    <label class="btn btn-medida" for="m775">7.75"</label>
+                    <input type="radio" class="btn-check" name="medida" id="m800" autocomplete="off" checked>
+                    <label class="btn btn-medida" for="m800">8.0"</label>
+                    <input type="radio" class="btn-check" name="medida" id="m825" autocomplete="off">
+                    <label class="btn btn-medida" for="m825">8.25"</label>
+                </fieldset>
+
+                <div class="mb-3">
+                    <label for="cantidadProducto" class="form-label">Cantidad</label>
+                    <input type="number" id="cantidadProducto" class="form-control" value="1" min="1" style="max-width:110px" aria-describedby="cantidadProductoError">
+                    <div id="cantidadProductoError" class="mensaje-error d-none"></div>
+                </div>
+                <button type="button" id="btnAgregarDetalle" class="btn btn-sz btn-lg w-100">Agregar al carrito</button>
+
+                <h2 class="h5 fw-bold mt-4">Descripción</h2>
+                <p id="descripcionProducto"></p>
+                <p class="small"><a href="ayuda.html#envios" class="text-reset">Envíos y devoluciones</a> · Envío a toda Colombia por $15.000</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== Componente PiePagina ========== -->
+    <footer class="bg-carbon text-white py-4 mt-auto">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <p class="logo mb-1">SkateZone</p>
+                    <p class="small mb-0">Tienda de skateboarding en Colombia. Envíos a todo el país.</p>
+                </div>
+                <div class="col-6 col-md-4">
+                    <p class="fw-bold mb-1">Ayuda</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="ayuda.html">Preguntas frecuentes</a></li>
+                        <li><a href="ayuda.html#envios">Envíos y devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <p class="fw-bold mb-1">Legal</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="ayuda.html#datos">Política de datos (Ley 1581)</a></li>
+                        <li><a href="ayuda.html#pagos">Pagos seguros con MercadoPago</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Componente AvisoToast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="avisoCarrito" class="toast border-0" role="status" aria-live="polite">
+            <div class="toast-body bg-carbon text-white rounded">
+                <span class="text-naranja fw-bold">✓</span> <span id="textoAviso">Producto agregado.</span>
+                <a href="carrito.html" class="text-naranja fw-bold ms-2">Ver carrito</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/datos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

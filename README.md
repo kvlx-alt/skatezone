@@ -1,0 +1,39 @@
+# SkateZone
+
+Tienda en línea de productos de skateboarding para Colombia.
+Proyecto formativo del programa **Tecnólogo en Análisis y Desarrollo de Software (ADSO)** – SENA, ficha 3336199.
+
+Aprendiz: Kevin Alexander Vanegas Zubiria.
+
+## Partes del proyecto
+
+| Carpeta | Contenido | Tecnología |
+|---|---|---|
+| `web/` | Página web para los clientes (11 páginas) | HTML, CSS, JavaScript y Bootstrap 5.3 (luego React) |
+| `movil/` | App móvil para los clientes (10 pantallas) | React Native con Expo SDK 52 |
+| `servidor/` | API REST con el patrón MVC | Node.js + Express |
+| `escritorio/` | SkateZone Inventario, para el administrador | Electron + SQLite |
+| `bd/` | Scripts de la base de datos (12 tablas en 3FN) | PostgreSQL 15 |
+
+## Ramas
+
+- `main`: versiones estables.
+- `develop`: integración del trabajo de cada sprint.
+- `feature/rfXX-descripcion` y `fix/...`: una rama por requisito o por error.
+
+## Estándar de codificación
+
+El código sigue el estándar definido para el proyecto (camelCase, PascalCase en clases y componentes,
+2 espacios, comillas simples). Se revisa con:
+
+```bash
+npm install
+npm run revisar
+```
+
+Cada `push` a `develop` o `main` ejecuta la misma revisión en GitHub Actions.
+
+## Cómo ver el proyecto
+
+- Web: abrir `web/index.html` en el navegador.
+- App móvil: `cd movil`, `npm install` y `npx expo start`.

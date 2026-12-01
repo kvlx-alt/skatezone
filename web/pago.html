@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SkateZone - Tienda en línea de skateboarding en Colombia">
+    <title>Envío y pago | SkateZone</title>
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Componente SaltarContenido (accesibilidad con teclado) -->
+    <a class="visually-hidden-focusable btn btn-sz m-2" href="#contenido">Saltar al contenido principal</a>
+
+    <!-- ========== Componente Encabezado ========== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-carbon" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand logo" href="index.html">SkateZone</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ayuda.html">Ayuda</a></li>
+                    </ul>
+                    <form class="d-flex my-2 my-lg-0 me-lg-3" role="search" action="catalogo.html">
+                        <label for="buscarGlobal" class="visually-hidden">Buscar productos</label>
+                        <input class="form-control me-2" type="search" id="buscarGlobal" name="buscar" placeholder="Buscar productos...">
+                        <button class="btn btn-sz" type="submit">Buscar</button>
+                    </form>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="iniciar-sesion.html">Iniciar sesión</a></li>
+                        <li class="nav-item"><a class="nav-link" href="mis-pedidos.html">Mi cuenta</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="carrito.html">Carrito (<span id="contadorCarrito">0</span>)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== Contenido propio de la página (Plantilla E: compra por pasos) ========== -->
+    <main id="contenido" class="container my-4 flex-grow-1">
+        <ol class="pasos list-unstyled d-flex flex-wrap justify-content-center gap-2 mb-4" aria-label="Pasos de la compra">
+            <li class="paso hecho">✓ 1. Carrito</li>
+            <li class="paso actual" aria-current="step">2. Envío y pago</li>
+            <li class="paso">3. Listo</li>
+        </ol>
+        <form id="formPago" novalidate>
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <h1 class="h4 fw-bold">Datos de envío</h1>
+                    <div class="mb-3">
+                    <label for="direccion" class="form-label">Dirección *</label>
+                    <input type="text" class="form-control" id="direccion" placeholder="Ej: Calle 45 # 13-20, Apto 201" autocomplete="street-address" aria-describedby="direccionError">
+                    <div id="direccionError" class="mensaje-error d-none"></div>
+                </div>
+                    <div class="mb-3">
+                    <label for="ciudad" class="form-label">Ciudad *</label>
+                    <select id="ciudad" class="form-select" aria-describedby="ciudadError"><option value="">Selecciona tu ciudad</option><option>Bogotá, Cundinamarca</option><option>Medellín, Antioquia</option><option>Cali, Valle del Cauca</option></select>
+                    <div id="ciudadError" class="mensaje-error d-none"></div>
+                </div>
+                    <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono celular * <span class="fw-normal">(10 números, sin espacios)</span></label>
+                    <input type="tel" class="form-control" id="telefono" maxlength="10" placeholder="Ej: 3001234567" autocomplete="tel" aria-describedby="telefonoError">
+                    <div id="telefonoError" class="mensaje-error d-none"></div>
+                </div>
+
+                    <h2 class="h5 fw-bold mt-4">Medio de pago</h2>
+                    <fieldset id="metodo" tabindex="-1" class="row g-2 mb-1" aria-describedby="metodoError">
+                        <legend class="visually-hidden">Elige cómo quieres pagar</legend>
+                        <div class="col-md-4"><input type="radio" class="btn-check" name="metodo" id="pagoTarjeta" value="Tarjeta">
+                            <label class="opcion-pago" for="pagoTarjeta"><strong>Tarjeta</strong><br><span class="small">Crédito o débito</span></label></div>
+                        <div class="col-md-4"><input type="radio" class="btn-check" name="metodo" id="pagoPse" value="PSE">
+                            <label class="opcion-pago" for="pagoPse"><strong>PSE</strong><br><span class="small">Débito desde tu banco</span></label></div>
+                        <div class="col-md-4"><input type="radio" class="btn-check" name="metodo" id="pagoEfecty" value="Efecty">
+                            <label class="opcion-pago" for="pagoEfecty"><strong>Efecty</strong><br><span class="small">Pago en efectivo</span></label></div>
+                    </fieldset>
+                    <div id="metodoError" class="mensaje-error d-none"></div>
+                </div>
+                <div class="col-lg-5">
+                    <!-- Componente ResumenPedido -->
+                    <aside class="borde-carbon rounded p-3" aria-labelledby="tituloPedido">
+                        <h2 id="tituloPedido" class="h5 fw-bold">Tu pedido</h2>
+                        <p class="d-flex justify-content-between mb-1"><span id="resumenUnidades"></span><span id="resumenSubtotal"></span></p>
+                        <p class="d-flex justify-content-between mb-1"><span>Envío</span><span id="resumenEnvio"></span></p>
+                        <p class="d-flex justify-content-between fs-5 fw-bold"><span>Total</span><span id="resumenTotal"></span></p>
+                        <button type="submit" class="btn btn-sz w-100">Pagar con MercadoPago</button>
+                        <p class="small text-center mt-2 mb-2">Serás llevado a la página segura de MercadoPago. SkateZone no guarda los datos de tu tarjeta.</p>
+                        <a href="carrito.html" class="btn btn-sz-sec w-100">‹ Volver al carrito</a>
+                    </aside>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- ========== Componente PiePagina ========== -->
+    <footer class="bg-carbon text-white py-4 mt-auto">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <p class="logo mb-1">SkateZone</p>
+                    <p class="small mb-0">Tienda de skateboarding en Colombia. Envíos a todo el país.</p>
+                </div>
+                <div class="col-6 col-md-4">
+                    <p class="fw-bold mb-1">Ayuda</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="ayuda.html">Preguntas frecuentes</a></li>
+                        <li><a href="ayuda.html#envios">Envíos y devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <p class="fw-bold mb-1">Legal</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="ayuda.html#datos">Política de datos (Ley 1581)</a></li>
+                        <li><a href="ayuda.html#pagos">Pagos seguros con MercadoPago</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Componente AvisoToast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="avisoCarrito" class="toast border-0" role="status" aria-live="polite">
+            <div class="toast-body bg-carbon text-white rounded">
+                <span class="text-naranja fw-bold">✓</span> <span id="textoAviso">Producto agregado.</span>
+                <a href="carrito.html" class="text-naranja fw-bold ms-2">Ver carrito</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/datos.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

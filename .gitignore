@@ -1,0 +1,11 @@
+# Dependencias y archivos generados
+node_modules/
+.expo/
+dist/
+
+# Variables de entorno (claves de la base de datos y de MercadoPago)
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

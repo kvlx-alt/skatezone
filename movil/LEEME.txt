@@ -1,0 +1,13 @@
+SkateZone - Interfaz gráfica de la app móvil (React Native + Expo SDK 52)
+Evidencia GA6-220501096-AA3-EV03 - Kevin Alexander Vanegas Zubiria - Ficha 3336199
+
+Pantallas (iguales a los mockups de Penpot de la EV02): Iniciar sesión, Crear cuenta, Inicio,
+Catálogo, Detalle, Carrito, Envío y pago, Compra exitosa, Mis pedidos y Solicitar devolución.
+Estilos y colores: src/tema/tema.js  |  Componentes: src/componentes/componentes.js
+Guía de estilos y relación con los mockups: Guia_Estilos_Interfaz_SkateZone.docx
+Pantallazos de la interfaz funcionando: capturas/
+
+Cómo ejecutar:
+  npm install
+  npx expo start        (escanear el código QR con la app Expo Go en el celular)
+  npx expo start --web  (verla en el navegador)
