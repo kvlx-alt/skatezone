@@ -1,0 +1,8 @@
+{
+  "idCategoria": 4,
+  "nombre": "<script>alert(1)</script>",
+  "marca": "Bones; DROP TABLE producto",
+  "medida": "608 @",
+  "precio": 95000,
+  "stock": 15
+}

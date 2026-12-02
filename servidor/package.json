@@ -1,13 +1,14 @@
 {
   "name": "skatezone-servidor",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "API REST de SkateZone con Node.js, Express y PostgreSQL",
   "license": "MIT",
   "private": true,
   "main": "servidor.js",
   "scripts": {
     "start": "node servidor.js",
-    "dev": "node --watch servidor.js"
+    "dev": "node --watch servidor.js",
+    "test": "node --test pruebas/"
   },
   "dependencies": {
     "cors": "2.8.5",

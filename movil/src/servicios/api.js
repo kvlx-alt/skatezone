@@ -51,12 +51,13 @@ export async function obtenerCategorias() {
 }
 
 /**
- * Lista los productos, con filtro opcional por categoría (RF03).
+ * Lista los productos, con filtro opcional por categoría y búsqueda por texto (RF03).
  * @param {number} idCategoria - Id de la categoría o 0 para todas.
+ * @param {string} texto - Parte del nombre o de la marca (puede estar vacío).
  * @returns {Promise<Array>} Productos adaptados para la app.
  */
-export async function obtenerProductos(idCategoria = 0) {
-  const filas = await pedir(`/productos?categoria=${idCategoria}`);
+export async function obtenerProductos(idCategoria = 0, texto = '') {
+  const filas = await pedir(`/productos?categoria=${idCategoria}&buscar=${encodeURIComponent(texto)}`);
   return filas.map(adaptarProducto);
 }
 

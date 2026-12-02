@@ -114,7 +114,29 @@ movil/src/pantallas/Detalle.js      M03 con datos de la API
 | 8   | App: un producto creado en la base de datos aparece en el catálogo                                | 5 producto(s)                  |
 | 9   | App: servidor apagado → mensaje y botón Reintentar; al encenderlo, el catálogo vuelve a cargar    | Correcto                       |
 
+## Validaciones (RF11)
+
+| Tipo                  | Regla                                                                                                    | Respuesta                    |
+| --------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Textos                | `nombre` de 3 a 120 caracteres, `marca` de 1 a 60, `medida` hasta 20, `descripcion` hasta 300            | 400 con el mensaje del campo |
+| Caracteres especiales | Solo letras (con tildes y ñ), números, espacios y `. , ' " - / ( ) & +`; se rechazan `< > ; { } $ % @`   | 400                          |
+| Números               | `precio` número entre 1 y 99.999.999; `stock` entero entre 0 y 100.000; `idCategoria` entero mayor que 0 | 400                          |
+| Existencia            | La categoría debe existir; el producto debe existir para consultarlo, editarlo o borrarlo                | 400 / 404                    |
+| Parámetros            | `:id` entero mayor que 0; `categoria` entero; `buscar` hasta 50 caracteres                               | 400                          |
+| Integridad            | No se borra un producto que tiene pedidos                                                                | 409                          |
+
+En la app móvil (`movil/src/utilidades/validaciones.js`): el buscador acepta de 2 a 30 caracteres sin
+símbolos; el registro revisa nombres (solo letras, 2 a 50), cédula (6 a 10 números), correo, contraseña
+(8 a 64) y la **fecha de nacimiento** (formato DD/MM/AAAA, fecha que exista, no futura y mayor de 14 años).
+
+### Pruebas automáticas
+
+`npm test` (en `servidor/`) ejecuta 9 pruebas de `pruebas/validaciones.test.js` con el módulo `node:test`
+de Node.js, y GitHub Actions las corre en cada `push`. En `pruebas/datos/` están los JSON usados en las
+pruebas manuales con `curl` (producto válido, textos largos, caracteres especiales y números inválidos).
+
 ## Versionamiento
 
 Se desarrolló en la rama `feature/rf03-api-catalogo-movil`, con un commit por parte (dependencias, API, app
-móvil y documentación), y se unió a `develop` y a `main` en la versión `v0.4.0`.
+móvil y documentación), y se unió a `develop` y a `main` en la versión `v0.4.0`. Las validaciones y las pruebas se agregaron en la
+rama `feature/rf11-validaciones-pruebas` (versión `v0.5.0`).
