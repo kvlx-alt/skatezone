@@ -38,3 +38,11 @@ Cada `push` a `develop` o `main` ejecuta la misma revisión en GitHub Actions.
 
 - Web: abrir `web/index.html` en el navegador.
 - App móvil: `cd movil`, `npm install` y `npx expo start`.
+
+## Licencia
+
+Proyecto de código abierto con licencia **MIT** (ver `LICENSE`). Los componentes de terceros y sus licencias
+están en `TERCEROS.md`.
+
+> Las contraseñas que aparecen en `bd/03_seguridad.sql` son solo de ejemplo para la base de datos de pruebas;
+> en un servidor real se cambian.
