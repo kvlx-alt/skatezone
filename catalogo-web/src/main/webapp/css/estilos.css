@@ -1,0 +1,248 @@
+/* =========================================================
+   SkateZone - Hoja de estilos propia
+   Complementa a Bootstrap 5 con la imagen institucional.
+   ========================================================= */
+
+/* 1. Variables: paleta de tres colores y tipografía */
+:root {
+    --sz-carbon: #1E1E1E;
+    --sz-naranja: #F28C28;
+    --sz-blanco: #FFFFFF;
+    --sz-fuente: Arial, Helvetica, sans-serif;
+}
+
+body {
+    font-family: var(--sz-fuente);
+    font-size: 16px;
+    color: var(--sz-carbon);
+    background-color: var(--sz-blanco);
+}
+
+/* 2. Utilidades de color */
+.bg-carbon { background-color: var(--sz-carbon) !important; }
+.text-naranja { color: var(--sz-naranja) !important; }
+.borde-carbon { border: 2px solid var(--sz-carbon) !important; }
+
+/* 3. Logo */
+.logo {
+    font-weight: bold;
+    font-size: 1.6rem;
+    color: var(--sz-naranja) !important;
+    letter-spacing: 1px;
+}
+
+/* 4. Botones: texto oscuro sobre naranja (contraste 6.4:1) */
+.btn-sz {
+    background-color: var(--sz-naranja);
+    color: var(--sz-carbon);
+    font-weight: bold;
+    border: 2px solid var(--sz-naranja);
+    min-height: 44px;                 /* tamaño de toque mínimo (WCAG) */
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-sz:hover,
+.btn-sz:focus {
+    background-color: var(--sz-naranja);
+    color: var(--sz-carbon);
+    transform: translateY(-2px);      /* animación sencilla al pasar el mouse */
+    box-shadow: 0 4px 0 var(--sz-carbon);
+}
+.btn-sz-sec {
+    background-color: var(--sz-blanco);
+    color: var(--sz-carbon);
+    font-weight: bold;
+    border: 2px solid var(--sz-carbon);
+    min-height: 44px;
+}
+.btn-sz-sec:hover { background-color: var(--sz-carbon); color: var(--sz-blanco); }
+
+/* 5. Foco visible para quienes navegan con teclado (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--sz-naranja);
+    outline-offset: 2px;
+}
+
+/* 6. Barra de navegación */
+.navbar .nav-link { color: var(--sz-blanco); }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: var(--sz-naranja); text-decoration: underline; }
+
+/* 7. Formularios */
+.form-label { font-weight: bold; font-size: 14px; }
+.form-control,
+.form-select { border: 1.5px solid var(--sz-carbon); }
+.form-control.is-invalid,
+.form-select.is-invalid { border: 3px solid var(--sz-naranja); background-image: none; }
+.mensaje-error { font-size: 13px; margin-top: 4px; }
+.mensaje-error::before { content: "! "; font-weight: bold; color: var(--sz-naranja); }
+.alerta-sz {
+    border: 2px solid var(--sz-naranja);
+    border-left: 10px solid var(--sz-naranja);
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+
+/* 8. Banner de la página de inicio */
+.banner {
+    background-color: var(--sz-carbon);
+    color: var(--sz-blanco);
+    border-radius: 10px;
+    animation: aparecer 0.8s ease-out;   /* animación de entrada */
+}
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 9. Tarjetas de producto */
+.tarjeta-producto {
+    border: 2px solid var(--sz-carbon);
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+.tarjeta-producto:hover { transform: scale(1.03); }
+.tarjeta-producto img { background-color: var(--sz-blanco); padding: 10px; height: 150px; object-fit: contain; }
+
+.categoria {
+    border: 2px solid var(--sz-carbon);
+    border-radius: 30px;
+    font-weight: bold;
+    color: var(--sz-carbon);
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    padding: 8px;
+}
+.categoria:hover { background-color: var(--sz-naranja); }
+
+/* 10. Selector de medidas y pasos del pago */
+.btn-check:checked + .btn-medida { background-color: var(--sz-naranja); font-weight: bold; }
+.btn-check:checked + .btn-medida::after { content: " ✓"; }
+.btn-medida { border: 2px solid var(--sz-carbon); color: var(--sz-carbon); }
+
+.pasos .paso {
+    border: 2px solid var(--sz-carbon);
+    border-radius: 20px;
+    padding: 4px 14px;
+    display: inline-block;
+}
+.pasos .paso.actual { background-color: var(--sz-naranja); font-weight: bold; }
+.pasos .paso.hecho { background-color: var(--sz-carbon); color: var(--sz-blanco); }
+
+/* 11. Zona para subir archivos */
+.zona-subir {
+    border: 3px dashed var(--sz-carbon);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+}
+
+/* 12. Tablas */
+.table-sz thead th { background-color: var(--sz-carbon); color: var(--sz-blanco); }
+
+/* 13. Pie de página */
+footer a { color: var(--sz-blanco); }
+footer a:hover { color: var(--sz-naranja); }
+
+/* 14. Diseño adaptable: ajustes para celular */
+@media (max-width: 576px) {
+    .logo { font-size: 1.3rem; }
+    h1 { font-size: 1.5rem; }
+    .banner { text-align: center; }
+}
+
+/* 15. Ajustes sobre los colores por defecto de Bootstrap (mantener la paleta) */
+.alerta-sz a { color: var(--sz-carbon); font-weight: bold; }
+.form-check-input.is-invalid { border: 3px solid var(--sz-naranja); }
+.form-check-input.is-invalid ~ .form-check-label { color: var(--sz-carbon); }
+.form-check-input:checked { background-color: var(--sz-carbon); border-color: var(--sz-carbon); }
+@media (max-width: 576px) {
+    .table-sz { font-size: 14px; }
+}
+
+/* 16. Acordeón de preguntas frecuentes */
+.accordion-button:not(.collapsed) { background-color: var(--sz-naranja); color: var(--sz-carbon); box-shadow: none; }
+.accordion-button:focus { box-shadow: 0 0 0 3px var(--sz-naranja); }
+
+/* =========================================================
+   17. Diseño front-end (GA6-220501096-AA4-EV03)
+   Clases nuevas para las páginas que ya funcionan con JavaScript.
+   ========================================================= */
+
+/* Chips de categorías del catálogo (pantalla M02) */
+.chip {
+    border: 2px solid var(--sz-carbon);
+    border-radius: 20px;
+    background-color: var(--sz-blanco);
+    color: var(--sz-carbon);
+    font-weight: bold;
+    padding: 6px 16px;
+    min-height: 44px;
+}
+.chip:hover { background-color: #FFF3E6; }
+.chip.activo { background-color: var(--sz-naranja); }
+
+/* Etiqueta de producto agotado */
+.etiqueta-agotado {
+    display: inline-block;
+    background-color: var(--sz-carbon);
+    color: var(--sz-blanco);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 13px;
+}
+
+/* Mensaje cuando no hay resultados o el carrito está vacío */
+.mensaje-vacio {
+    border: 2px dashed var(--sz-carbon);
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Mensaje de éxito (compra, devolución) */
+.alerta-exito {
+    border: 2px solid var(--sz-carbon);
+    border-left: 10px solid var(--sz-carbon);
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+.icono-exito {
+    width: 90px;
+    height: 90px;
+    line-height: 90px;
+    border-radius: 50%;
+    background-color: var(--sz-naranja);
+    color: var(--sz-carbon);
+    font-size: 48px;
+    font-weight: bold;
+    margin: 0 auto 16px;
+}
+
+/* Barra de avance del pedido (pantalla M08) */
+.avance { height: 10px; background-color: #E6E6E6; border-radius: 5px; }
+.avance div { height: 10px; background-color: var(--sz-naranja); border-radius: 5px; }
+
+/* Opciones de pago (MercadoPago) */
+.opcion-pago {
+    border: 2px solid var(--sz-carbon);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: block;
+    cursor: pointer;
+}
+.btn-check:checked + .opcion-pago { background-color: #FFF3E6; border-width: 3px; border-color: var(--sz-naranja); }
+
+/* Imagen grande del detalle del producto (pantalla M03) */
+.imagen-detalle { height: 340px; object-fit: contain; background-color: var(--sz-blanco); }
+@media (max-width: 576px) {
+    .imagen-detalle { height: 220px; }
+}
+
+/* Los radios ocultos del selector de medida quedan dentro de su grupo (evita desborde en celular) */
+fieldset { position: relative; }
+.btn-check { top: 0; left: 0; }
