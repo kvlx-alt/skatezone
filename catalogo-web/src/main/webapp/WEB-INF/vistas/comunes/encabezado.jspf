@@ -1,0 +1,12 @@
+<%-- Encabezado común: se agrega con la directiva include en cada página --%>
+<header>
+    <nav class="navbar navbar-dark bg-carbon" aria-label="Navegación principal">
+        <div class="container">
+            <a class="navbar-brand logo" href="${pageContext.request.contextPath}/productos">SkateZone</a>
+            <ul class="navbar-nav flex-row gap-3">
+                <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/productos">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/productos?accion=nuevo">Agregar producto</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
