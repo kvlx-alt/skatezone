@@ -53,7 +53,7 @@ function MenuInferior() {
     >
       <Pestanas.Screen name="Inicio" component={Inicio}
         options={{ title: 'SkateZone', tabBarLabel: 'Inicio', headerTitleStyle: { color: colores.naranja, fontWeight: '700', fontSize: 22 } }} />
-      <Pestanas.Screen name="Catálogo" component={Catalogo} options={{ title: 'Tablas', tabBarLabel: 'Catálogo' }} />
+      <Pestanas.Screen name="Catálogo" component={Catalogo} options={{ title: 'Catálogo', tabBarLabel: 'Catálogo' }} />
       <Pestanas.Screen name="Carrito" component={Carrito}
         options={{ title: 'Mi carrito', tabBarLabel: 'Carrito', tabBarBadge: unidades > 0 ? unidades : undefined, tabBarBadgeStyle: { backgroundColor: colores.carbon, color: colores.blanco } }} />
       <Pestanas.Screen name="Cuenta" component={MisPedidos} options={{ title: 'Mis pedidos', tabBarLabel: 'Cuenta' }} />
@@ -70,7 +70,7 @@ export default function App() {
           <Pila.Screen name="IniciarSesion" component={IniciarSesion} options={{ title: 'Iniciar sesión' }} />
           <Pila.Screen name="CrearCuenta" component={CrearCuenta} options={{ title: 'Crear cuenta' }} />
           <Pila.Screen name="Principal" component={MenuInferior} options={{ headerShown: false }} />
-          <Pila.Screen name="Detalle" component={Detalle} options={{ title: 'Tablas', tabBarLabel: 'Catálogo' }} />
+          <Pila.Screen name="Detalle" component={Detalle} options={{ title: 'Detalle del producto' }} />
           <Pila.Screen name="Pago" component={Pago} options={{ title: 'Envío y pago' }} />
           <Pila.Screen name="CompraExitosa" component={CompraExitosa} options={{ title: 'Compra realizada', headerBackVisible: false, headerLeft: () => null, gestureEnabled: false }} />
           <Pila.Screen name="Devolucion" component={Devolucion} options={{ title: 'Solicitar devolución' }} />
