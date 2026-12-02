@@ -15,6 +15,11 @@ jobs:
           node-version: 18
       - run: npm ci
       - run: npm run revisar
+      - name: Pruebas automaticas de la API
+        working-directory: servidor
+        run: |
+          npm ci
+          npm test
 
   compilar-java:
     runs-on: ubuntu-latest
