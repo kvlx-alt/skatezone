@@ -11,3 +11,9 @@ Cómo ejecutar:
   npm install
   npx expo start        (escanear el código QR con la app Expo Go en el celular)
   npx expo start --web  (verla en el navegador)
+
+Catálogo conectado a la API (evidencia GA7-220501096-AA3-EV01):
+  Las pantallas Catálogo (M02) y Detalle (M03) cargan los productos desde la API REST de la carpeta
+  servidor/ (Express + PostgreSQL) por medio de src/servicios/api.js.
+  1. Iniciar la API: cd servidor, npm install, npm start  (ver servidor/README.md)
+  2. En un celular real, cambiar "localhost" por la IP del computador en src/servicios/api.js
