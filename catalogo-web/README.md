@@ -136,3 +136,20 @@ vistas y documentación) y se unió a `develop` y a `main` en la versión `v0.3.
 ## Licencia
 
 MIT, igual que todo el proyecto (ver `LICENSE` en la raíz del repositorio).
+
+## Pruebas realizadas
+
+Se probó en Tomcat 10.1.34 con la base de datos del proyecto, recorriendo las páginas en el navegador:
+
+| # | Prueba | Método | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| 1 | Abrir el módulo (`index.jsp` → `/productos`) | GET | Lista con los 4 productos de ejemplo | Correcto |
+| 2 | Filtrar por la categoría Ruedas | GET | Solo aparecen las Ruedas Spitfire | Correcto |
+| 3 | Guardar el formulario con datos errados (nombre corto, sin marca, precio “abc”, stock −3) | POST | Respuesta 400 y 5 mensajes de error | Correcto |
+| 4 | Agregar “Rodamientos Bones Reds”, $95.000, stock 15 | POST | Mensaje “Producto agregado” y 5 productos | Correcto |
+| 5 | Abrir el formulario de edición | GET | Formulario con los datos del producto | Correcto |
+| 6 | Cambiar el precio a $89.000 | POST | Mensaje “Producto actualizado” | Correcto |
+| 7 | Eliminar la Tabla Element (tiene pedidos) | POST | Aviso “No se puede eliminar…” | Correcto |
+| 8 | Eliminar los rodamientos | POST | Mensaje “Producto eliminado” y 4 productos | Correcto |
+
+Además, GitHub Actions compila los dos módulos Java en cada `push` (archivo `.github/workflows/revisar.yml`).
