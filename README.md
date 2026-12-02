@@ -13,6 +13,7 @@ Aprendiz: Kevin Alexander Vanegas Zubiria.
 | `movil/` | App móvil para los clientes (10 pantallas) | React Native con Expo SDK 52 |
 | `servidor/` | API REST con el patrón MVC | Node.js + Express |
 | `escritorio/` | SkateZone Inventario, para el administrador | Electron + SQLite |
+| `inventario-jdbc/` | Módulo de gestión de productos con JDBC (práctica del componente de codificación) | Java 17 + JDBC + PostgreSQL |
 | `bd/` | Scripts de la base de datos (12 tablas en 3FN) | PostgreSQL 15 |
 
 ## Ramas

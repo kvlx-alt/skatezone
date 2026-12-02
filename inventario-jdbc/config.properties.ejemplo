@@ -1,0 +1,4 @@
+# Copie este archivo como config.properties y escriba los datos de su base de datos
+bd.url=jdbc:postgresql://localhost:5432/skatezone
+bd.usuario=skz_admin
+bd.clave=escribir_aqui_la_clave
