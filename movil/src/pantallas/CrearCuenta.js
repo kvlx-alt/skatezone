@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Boton, Campo } from '../componentes/componentes';
 import { colores, estilos } from '../tema/tema';
+import { validarCorreo, validarFecha, validarNombre } from '../utilidades/validaciones';
 
 export default function CrearCuenta({ navigation }) {
   const [datos, setDatos] = useState({ nombres: '', apellidos: '', cedula: '', fecha: '', correo: '', contrasena: '' });
@@ -12,12 +13,13 @@ export default function CrearCuenta({ navigation }) {
 
   function crear() {
     const e = {};
-    if (!datos.nombres.trim()) e.nombres = 'Escribe tus nombres.';
-    if (!datos.apellidos.trim()) e.apellidos = 'Escribe tus apellidos.';
+    // Cada validación devuelve un mensaje o '' (ver src/utilidades/validaciones.js)
+    const revisar = { nombres: validarNombre(datos.nombres), apellidos: validarNombre(datos.apellidos),
+      fecha: validarFecha(datos.fecha), correo: validarCorreo(datos.correo) };
+    Object.entries(revisar).forEach(([campo, mensaje]) => { if (mensaje) e[campo] = mensaje; });
     if (!/^[0-9]{6,10}$/.test(datos.cedula)) e.cedula = 'Solo números, entre 6 y 10 dígitos.';
-    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(datos.fecha)) e.fecha = 'Usa el formato DD/MM/AAAA.';
-    if (!datos.correo.includes('@')) e.correo = 'Escribe un correo válido.';
     if (datos.contrasena.length < 8) e.contrasena = 'Mínimo 8 caracteres.';
+    else if (datos.contrasena.length > 64) e.contrasena = 'Máximo 64 caracteres.';
     if (!acepta) e.acepta = 'Debes aceptar la política de datos.';
     setErrores(e);
     if (Object.keys(e).length === 0) navigation.replace('Principal');
