@@ -127,3 +127,8 @@ programa muestra un mensaje claro en lugar del error técnico.
 
 El módulo se desarrolló en la rama `feature/rf09-inventario-jdbc`, con un commit por cada parte
 (estructura, modelo, CRUD, menú y documentación), y se unió a `develop` y a `main` en la versión `v0.2.0`.
+
+## Licencia
+
+MIT, igual que todo el proyecto (ver `LICENSE` en la raíz del repositorio). El driver JDBC de PostgreSQL
+tiene licencia BSD-2-Clause (ver `TERCEROS.md`).

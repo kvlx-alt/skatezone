@@ -36,6 +36,7 @@ JOIN ciudad c ON c.id_ciudad = p.id_ciudad;
 GRANT SELECT ON vista_ventas, categoria, producto TO rol_consulta;
 
 -- 4. Usuarios de conexión (cada uno con su rol)
+-- Las contraseñas son solo de ejemplo para la base de datos de pruebas: cámbielas en un servidor real.
 CREATE USER skz_admin    WITH PASSWORD 'Cambiar_Admin_2026';
 CREATE USER skz_backend  WITH PASSWORD 'Cambiar_Backend_2026';
 CREATE USER skz_reportes WITH PASSWORD 'Cambiar_Reportes_2026';
