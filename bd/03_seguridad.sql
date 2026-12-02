@@ -13,6 +13,7 @@ CREATE ROLE rol_consulta;
 
 -- 3. Permisos de cada rol
 -- Administrador de la base de datos: control total
+GRANT USAGE ON SCHEMA public TO rol_administrador;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO rol_administrador;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO rol_administrador;
 
