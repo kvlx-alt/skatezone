@@ -11,7 +11,7 @@ Aprendiz: Kevin Alexander Vanegas Zubiria.
 |---|---|---|
 | `web/` | Página web para los clientes (11 páginas) | HTML, CSS, JavaScript y Bootstrap 5.3 (luego React) |
 | `movil/` | App móvil para los clientes (10 pantallas) | React Native con Expo SDK 52 |
-| `servidor/` | API REST con el patrón MVC | Node.js + Express |
+| `servidor/` | API REST del catálogo con el patrón MVC (ver `servidor/README.md`) | Node.js + Express + PostgreSQL |
 | `escritorio/` | SkateZone Inventario, para el administrador | Electron + SQLite |
 | `inventario-jdbc/` | Módulo de gestión de productos con JDBC (práctica del componente de codificación) | Java 17 + JDBC + PostgreSQL |
 | `catalogo-web/` | Catálogo y gestión de productos con servlets y JSP (práctica del componente web) | Java 17 + Servlets + JSP + Tomcat 10.1 |
