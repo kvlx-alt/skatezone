@@ -15,3 +15,18 @@ jobs:
           node-version: 18
       - run: npm ci
       - run: npm run revisar
+
+  compilar-java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Compilar el modulo JDBC
+        working-directory: inventario-jdbc
+        run: javac -encoding UTF-8 -d out -cp lib/postgresql-42.7.4.jar $(find src -name "*.java")
+      - name: Compilar el modulo web (WAR)
+        working-directory: catalogo-web
+        run: mvn -B package

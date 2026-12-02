@@ -14,6 +14,7 @@ Aprendiz: Kevin Alexander Vanegas Zubiria.
 | `servidor/` | API REST con el patrón MVC | Node.js + Express |
 | `escritorio/` | SkateZone Inventario, para el administrador | Electron + SQLite |
 | `inventario-jdbc/` | Módulo de gestión de productos con JDBC (práctica del componente de codificación) | Java 17 + JDBC + PostgreSQL |
+| `catalogo-web/` | Catálogo y gestión de productos con servlets y JSP (práctica del componente web) | Java 17 + Servlets + JSP + Tomcat 10.1 |
 | `bd/` | Scripts de la base de datos (12 tablas en 3FN) | PostgreSQL 15 |
 
 ## Ramas
