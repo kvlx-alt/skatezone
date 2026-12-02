@@ -1,0 +1,5 @@
+# Dependencias
+node_modules/
+
+# Datos reales de conexión (no se suben a GitHub)
+.env
