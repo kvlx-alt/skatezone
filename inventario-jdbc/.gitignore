@@ -1,0 +1,5 @@
+# Clases compiladas
+out/
+
+# Datos reales de conexión (no se suben a GitHub)
+config.properties
