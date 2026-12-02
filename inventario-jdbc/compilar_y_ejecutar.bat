@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 rem Compila y ejecuta el modulo de inventario (Windows)
 cd /d "%~dp0"
 if not exist out mkdir out
